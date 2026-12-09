@@ -6,6 +6,8 @@ extends SceneTree
 ## res://tests/caso_teste.gd. Todo método que começa com "test_" é executado.
 ## O processo sai com código 1 se algum teste falhar (o CI usa isso).
 ## Para rodar só alguns testes: FILTRO_TESTES=trecho_do_nome godot --headless --path . -s ...
+## Para rodar só uma pasta (D-080, mais rápido): PASTA_TESTES=arena godot --headless --path . -s ...
+## (aceita várias separadas por vírgula: PASTA_TESTES=arena,ui). O CI sempre roda tudo.
 
 const TESTS_DIR: String = "res://tests"
 
@@ -16,6 +18,12 @@ var _falhas: int = 0
 func _initialize() -> void:
 	var arquivos: Array[String] = []
 	_coletar(TESTS_DIR, arquivos)
+	var pastas: String = OS.get_environment("PASTA_TESTES")
+	if not pastas.is_empty():
+		var prefixos: Array[String] = []
+		for p in pastas.split(",", false):
+			prefixos.append(TESTS_DIR.path_join(p.strip_edges()) + "/")
+		arquivos = arquivos.filter(func(c: String) -> bool: return prefixos.any(func(x: String) -> bool: return c.begins_with(x)))
 	arquivos.sort()
 
 	# Nos testes, a run e a nave nunca trocam de cena sozinhas.

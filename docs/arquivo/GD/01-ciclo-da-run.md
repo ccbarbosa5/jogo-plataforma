@@ -1,7 +1,7 @@
 # GD-01 — Design do ciclo da run (v0.4)
 
 Autor: Game Design (GD) · Segue as decisões oficiais da CENTRAL (D-001 a D-038).
-Inimigos, chefe, upgrades e kit do Ryker estão em `GD/02-combate-ato1.md`. Salas e desbloqueios estão em `GD/03-salas-e-desbloqueios.md`. **Armas e árvores estão em `GD/05-armas.md`.**
+Inimigos, chefe, upgrades e kit do Ryker estão em `arquivo/GD/02-combate-ato1.md`. Salas e desbloqueios estão em `arquivo/GD/03-salas-e-desbloqueios.md`. **Armas e árvores estão em `arquivo/GD/05-armas.md`.**
 
 **Mudanças desde a v0.3:** ajustado para a mudança de 2026-11-13 14:35 (D-038). As armas pesadas saíram. A seção 5 agora aponta para o GD-05. A porta "Arma pesada" virou "Aprimoramento de Arma".
 
