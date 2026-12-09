@@ -2,6 +2,7 @@ name: Testes
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 
@@ -30,3 +31,24 @@ jobs:
 
       - name: Rodar testes
         run: ./godot --headless --path . -s res://tests/run_tests.gd
+
+  # D-050 + D-080: com os testes verdes, o PR entra sozinho na main (squash), sem ninguém precisar
+  # vigiar. Para NÃO integrar sozinho (ex.: muda decisão oficial e espera o dono), abra o PR como
+  # rascunho (draft). Conflito com a main faz este passo falhar e aparece no PR.
+  integrar:
+    needs: testes
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Integrar o PR (squash)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA" --repo "$GITHUB_REPOSITORY"

@@ -46,7 +46,7 @@ Quando há um inimigo a até 20 px, o botão de atirar vira um **golpe de corren
 ### 1.3 Granadas (valores do DEV confirmados, D-037)
 3 por sala. 50 de dano numa área de 32 px de raio. Explode no impacto ou depois de 1,2 s. Empurra os inimigos a 10 tiles/s. **Arremesso:** velocidade inicial de 9 tiles/s para a frente e 13 tiles/s para cima, gravidade de 38 tiles/s². Isso dá um arco de ~2,2 tiles de altura e ~6 tiles de alcance no chão plano. Sem Abalo no padrão (os upgrades Kharn acrescentam).
 
-## 2. Armas (D-038, D-040, D-041) → ver `GD/05-armas.md`
+## 2. Armas (D-038, D-040, D-041) → ver `arquivo/GD/05-armas.md`
 - No VS: **Mordida** (própria do Ryker; base no Fuzil do código) e **Bramido** (universal Kharn; base na Escopeta do código).
 - **Não existem armas pesadas nem munição limitada.**
 
@@ -169,7 +169,7 @@ Upgrades bloqueados no início (liberados pelos Arquivos, GD-03): Kharn *Calibre
 - **Vesh** espalha dano em **muitos alvos pequenos** (ondas, Zangões).
 - Misturar as duas é sempre viável. Ex.: Carga de Cerco (atordoa) + Carne Mole (Ácido) contra a Muralha.
 
-### 6.4 Upgrades de Aliança Kharn + Vesh → ver `GD/06-vigilios-e-aliancas.md`, parte B
+### 6.4 Upgrades de Aliança Kharn + Vesh → ver `arquivo/GD/06-vigilios-e-aliancas.md`, parte B
 São 6 Alianças com regras de pré-requisito e oferta. O sistema de upgrades precisa aceitar pré-requisitos com "ou".
 
 ### 6.5 Loja do mercador Ilo (D-020)
